@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noodiäpp (prototüüp)</title>
+<style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}body{color:#eee;margin:0;background:#111;max-width:720px;margin-inline:auto;padding:16px;font-family:system-ui,sans-serif;line-height:1.45}h1{margin:0 0 4px;font-size:1.3rem}h2{margin:0 0 8px;font-size:1.05rem}.card{background:#1b1b1b;border-radius:14px;margin:14px 0;padding:14px}button,label.btn{color:#fff;cursor:pointer;background:#4f8cff;border:0;border-radius:10px;margin:4px 6px 4px 0;padding:11px 16px;font-size:1rem;display:inline-block}button:disabled{opacity:.45}input[type=file]{display:none}select{color:#eee;background:#2a2a2a;border:1px solid #444;border-radius:8px;padding:9px;font-size:1rem}pre{white-space:pre-wrap;word-break:break-word;background:#101010;border-radius:10px;margin:8px 0 0;padding:10px;font-size:.85rem}progress{width:100%;height:10px}canvas{background:#101010;border-radius:10px;width:100%;height:160px;margin-top:8px}.muted{color:#9a9a9a;font-size:.9rem}</style>
+  <script type="module" crossorigin src="./assets/index-BFyAoLUZ.js"></script>
+</head>
+<body>
+<h1>Noodiäpp – prototüüp</h1>
+<p class="muted">Kõik töötab sinu telefonis, serverit pole. Heli ei lahku seadmest.</p>
+
+<div class="card">
+  <h2>1. Helifail → MIDI (Basic Pitch)</h2>
+  <p class="muted">Sobib kõige paremini, kui kõlab üks pill (nt klaver). Vali helifail (mp3, wav, m4a...).</p>
+  <label class="btn" for="bpFile">Vali helifail</label>
+  <input id="bpFile" type="file" accept="audio/*,video/*">
+  <button id="bpDownload" disabled>Lae MIDI alla</button>
+  <progress id="bpProg" value="0" max="1" hidden></progress>
+  <canvas id="roll" hidden></canvas>
+  <pre id="bpOut">Faili pole valitud.</pre>
+</div>
+
+<div class="card">
+  <h2>2. Demucsi kiirustest (pillide eraldamine)</h2>
+  <p class="muted">NB! Esimesel käivitamisel laeb leht alla ~172 MB mudeli (Hugging Face, tasuta). Tee seda Wi-Fi peal. Test võtab mõne minuti.</p>
+  <label class="btn" for="dmFile">Vali lugu</label>
+  <input id="dmFile" type="file" accept="audio/*,video/*">
+  <select id="dmLen">
+    <option value="30">Esimesed 30 s</option>
+    <option value="60">Esimesed 60 s</option>
+    <option value="0">Terve lugu</option>
+  </select>
+  <button id="dmRun" disabled>Käivita eraldamine</button>
+  <progress id="dmProg" value="0" max="1" hidden></progress>
+  <div id="dmStems"></div>
+  <pre id="dmOut">Faili pole valitud.</pre>
+  <button id="dmCopy" disabled>Kopeeri tulemus</button>
+</div>
+
+</body>
+</html>

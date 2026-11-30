@@ -1,0 +1,28 @@
+{
+  "name": "noodiapp",
+  "version": "1.0.0",
+  "description": "Nootide loomine helifaili põhjal (avatud lähtekoodiga komponendid, 0 € püsikulu).",
+  "main": "index.js", "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kelderpriit-create/noodiapp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kelderpriit-create/noodiapp/issues"
+  },
+  "homepage": "https://github.com/kelderpriit-create/noodiapp#readme",
+  "dependencies": {
+    "@spotify/basic-pitch": "^1.0.1",
+    "demucs-web": "^1.0.2",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

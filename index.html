@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noodiäpp (prototüüp)</title>
+<style>
+  :root{color-scheme:dark}
+  body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#111;color:#eee;line-height:1.45;max-width:720px;margin-inline:auto}
+  h1{font-size:1.3rem;margin:0 0 4px}
+  h2{font-size:1.05rem;margin:0 0 8px}
+  .card{background:#1b1b1b;border-radius:14px;padding:14px;margin:14px 0}
+  button,label.btn{display:inline-block;font-size:1rem;padding:11px 16px;border:0;border-radius:10px;background:#4f8cff;color:#fff;margin:4px 6px 4px 0;cursor:pointer}
+  button:disabled{opacity:.45}
+  input[type=file]{display:none}
+  select{font-size:1rem;padding:9px;border-radius:8px;background:#2a2a2a;color:#eee;border:1px solid #444}
+  pre{background:#101010;padding:10px;border-radius:10px;white-space:pre-wrap;word-break:break-word;font-size:.85rem;margin:8px 0 0}
+  progress{width:100%;height:10px}
+  canvas{width:100%;height:160px;background:#101010;border-radius:10px;margin-top:8px}
+  .muted{color:#9a9a9a;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>Noodiäpp – prototüüp</h1>
+<p class="muted">Kõik töötab sinu telefonis, serverit pole. Heli ei lahku seadmest.</p>
+
+<div class="card">
+  <h2>1. Helifail → MIDI (Basic Pitch)</h2>
+  <p class="muted">Sobib kõige paremini, kui kõlab üks pill (nt klaver). Vali helifail (mp3, wav, m4a...).</p>
+  <label class="btn" for="bpFile">Vali helifail</label>
+  <input id="bpFile" type="file" accept="audio/*,video/*">
+  <button id="bpDownload" disabled>Lae MIDI alla</button>
+  <progress id="bpProg" value="0" max="1" hidden></progress>
+  <canvas id="roll" hidden></canvas>
+  <pre id="bpOut">Faili pole valitud.</pre>
+</div>
+
+<div class="card">
+  <h2>2. Demucsi kiirustest (pillide eraldamine)</h2>
+  <p class="muted">NB! Esimesel käivitamisel laeb leht alla ~172 MB mudeli (Hugging Face, tasuta). Tee seda Wi-Fi peal. Test võtab mõne minuti.</p>
+  <label class="btn" for="dmFile">Vali lugu</label>
+  <input id="dmFile" type="file" accept="audio/*,video/*">
+  <select id="dmLen">
+    <option value="30">Esimesed 30 s</option>
+    <option value="60">Esimesed 60 s</option>
+    <option value="0">Terve lugu</option>
+  </select>
+  <button id="dmRun" disabled>Käivita eraldamine</button>
+  <progress id="dmProg" value="0" max="1" hidden></progress>
+  <div id="dmStems"></div>
+  <pre id="dmOut">Faili pole valitud.</pre>
+  <button id="dmCopy" disabled>Kopeeri tulemus</button>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
